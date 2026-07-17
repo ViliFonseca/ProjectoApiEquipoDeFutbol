@@ -19,28 +19,21 @@ public class EquipoController {
     @Autowired
     private JugadorRepositorio jugadorRepository;
 
-    // Endpoint para ver todos los equipos (GET)
     @GetMapping
     public List<Equipo> obtenerTodos() {
         return equipoRepository.findAll();
     }
 
-    // Endpoint para crear un equipo (POST)
     @PostMapping
     public Equipo crearEquipo(@RequestBody Equipo equipo) {
         return equipoRepository.save(equipo);
     }
-
-    // Endpoint para agregar un jugador a un equipo (POST)
     @PostMapping("/{id}/jugadores")
     public Jugador agregarJugadorAEquipo(@PathVariable Long id, @RequestBody Jugador jugador) {
-        // Buscamos el equipo; si no existe, lanzamos un error
+
         Equipo equipo = equipoRepository.findById(id).orElseThrow(() -> new RuntimeException("Equipo no encontrado"));
         
-        // Asignamos el equipo al jugador
         jugador.setEquipo(equipo);
-        
-        // Guardamos y devolvemos el jugador
         return jugadorRepository.save(jugador);
     }
 }

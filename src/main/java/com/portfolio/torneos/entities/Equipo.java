@@ -20,11 +20,9 @@ public class Equipo {
 
     @Column(name = "estadio")
     private String estadio;
-    // 1. Constructor vacío (OBLIGATORIO para Spring/JPA)
     public Equipo() {
     }
 
-    // 2. Getters y Setters (OBLIGATORIOS para leer el JSON de Postman)
     public Long getId() {
         return id;
     }
@@ -56,11 +54,9 @@ public class Equipo {
     public void setEstadio(String estadio) {
         this.estadio = estadio;
     }
-// Arriba, donde declaras la variable
 @OneToMany(mappedBy = "equipo", cascade = CascadeType.ALL)
 private List<Jugador> jugadores = new ArrayList<>();
 
-// Abajo, en tus getters y setters
 public List<Jugador> getJugadores() {
     return jugadores;
 }
