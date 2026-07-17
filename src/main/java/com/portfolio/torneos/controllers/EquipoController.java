@@ -3,7 +3,7 @@ package com.portfolio.torneos.controllers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.portfolio.torneos.entities.Equipo;
-import com.portfolio.torneos.entities.Jugador; // ¡Esta es la línea que suele faltar!
+import com.portfolio.torneos.entities.Jugador; 
 import com.portfolio.torneos.repositorios.EquipoRepositorio;
 import com.portfolio.torneos.repositorios.JugadorRepositorio;
 

@@ -24,7 +24,7 @@ public class TorneoController {
     
     @Autowired
     private EquipoRepositorio equipoRepository;
-    // 2. Inyecta el servicio debajo de tus otros @Autowired:
+
 @Autowired
 private TablaPosicionesService tablaService;
 
@@ -62,7 +62,7 @@ private TablaPosicionesService tablaService;
     public List obtenerPartidosDeTorneo(@PathVariable Long idTorneo) {
         return partidoRepository.findByTorneoId(idTorneo);
     }
-    // 3. Añade este método al final de la clase:
+
 @GetMapping("/{idTorneo}/posiciones")
 public List obtenerTablaPosiciones(@PathVariable Long idTorneo) {
     return tablaService.calcularTabla(idTorneo);

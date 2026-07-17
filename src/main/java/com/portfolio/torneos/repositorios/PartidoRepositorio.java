@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-// ¡Fíjate en el <Partido, Long> al final!
+
 public interface PartidoRepositorio extends JpaRepository<Partido, Long> {
     
     List<Partido> findByTorneoId(Long idTorneo);

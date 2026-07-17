@@ -23,7 +23,6 @@ public class PosicionDTO {
         this.diferenciaGoles = 0;
     }
 
-    // Método auxiliar para actualizar las estadísticas sumando un partido
     public void acumularPartido(int golesFavor, int golesContra) {
         this.partidosJugados++;
         this.golesAfavor += golesFavor;
@@ -41,7 +40,6 @@ public class PosicionDTO {
         }
     }
 
-    // --- GETTERS Y SETTERS ---
     public String getEquipoNombre() { return equipoNombre; }
     public int getPuntos() { return puntos; }
     public int getPartidosJugados() { return partidosJugados; }

@@ -17,14 +17,12 @@ public class Torneo {
     @Column(name = "fecha_inicio")
     private LocalDate fechaInicio;
 
-    // Por defecto, al crear un torneo, estará en fase de inscripción
     @Column(name = "estado")
     private String estado = "INSCRIPCION"; 
 
     public Torneo() {
     }
 
-    // --- GETTERS Y SETTERS ---
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
